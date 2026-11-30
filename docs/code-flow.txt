@@ -22,3 +22,36 @@ application/service 먼저 짜는 경우:
 adapter/out 먼저 짜는 경우:
     DB 쿼리나 Redis 연동, 외부 클라이언트 같은 바깥 기술 연결부터
     하나씩 검증하면서 안쪽으로 들어오고 싶을 때 편한 순서
+
+
+// 어댑터 이후의 순서 application/service → adapter/in/web
+
+application/service
+(IssueCouponService, GetAdminSummaryService, RetrySettlementService):
+    지금까지 만든 port/in 인터페이스를 실제로 구현하고
+    port/out 포트들을 조합해 발급·관리자 요약 조회·정산 재시도 흐름을 완성하는 단계
+
+    어댑터(adapter/out)와 유스케이스(port/in) 사이를 이어 주는 핵심이라
+    이 서비스들이 있어야 스케줄러나 API가 실제로 움직일 수 있음
+
+adapter/in/web (컨트롤러 및 요청/응답 DTO):
+    서비스 흐름까지 돌아가면, 그다음에 HTTP 요청을 받아 IssueCouponUseCase /
+    GetAdminSummaryUseCase / RetrySettlementUseCase를 호출하는
+    컨트롤러를 붙이면 전체 엔드투엔드 흐름이 이어짐
+
+// application/service를 쓸 때 체크할 포인트
+동시성 제어 전략(REDIS_ATOMIC vs PESSIMISTIC_LOCK):
+    IssueCouponService에서 전략별로 잔여 수량 차감과 락/원자적 연산이
+    어떻게 갈라지는지 체크
+트랜잭션 경계(@Transactional): 발급 내역 저장과 후속 정산 작업(SettlementTask)
+    생성·실패 기록이 어디까지 한 트랜잭션으로 묶일지 보면서 작성
+
+// application/service — 유스케이스 구현 서비스 3개
+application/port/in 인터페이스를 implements 하고
+application/port/out 인터페이스를 주입받아
+실제 비즈니스 시나리오(멱등성 방어 → 동시성 제어 전략 분기 → 발급 내역 및 후속 정산 작업 생성/재시도)를 조립하는 계층
+
+// adapter/in/web — 웹 인바운드 어댑터 (요청/응답 DTO + 컨트롤러 2개)
+외부 HTTP 요청(React UI, 부하 테스트 스크립트 등)이 들어오는 입구
+웹 스펙 변경이 애플리케이션 서비스(Command/Result)로 직접 번지지 않도록
+웹 전용 Request/Response DTO를 두고 port/in 유스케이스만 호출

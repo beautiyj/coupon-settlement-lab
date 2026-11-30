@@ -1,0 +1,29 @@
+adapter/out (나가는 쪽 / 외부 시스템에 요청하는 쪽):
+    애플리케이션이 DB(MySQL/JPA), Redis, 외부 시스템에 데이터를 저장하거나 가져오려고 "나갈 때" 쓰는 어댑터
+    따라서 JPA(@Entity, JpaRepository, *PersistenceAdapter)는 adapter/out/persistence 안에 둔다
+
+adapter/in (들어오는 쪽 / 외부에서 애플리케이션을 부르는 쪽):
+    웹 요청(Controller)이나 스케줄러(@Scheduled)처럼 외부에서 우리 서비스 기능을 실행시키려고 "들어올 때" 쓰는 곳
+    adapter/in은 직접 JPA를 건드리기보다, application/port/in(유스케이스 인터페이스)을 호출하는 역할
+
+
+
+[계층형 vs 클린 아키텍처 — JPA 엔티티 & 어댑터]
+
+1. JPA 엔티티 vs 리포지토리
+   - JPA 엔티티(@Entity) : DB 테이블 한 줄(Row)을 자바 객체로 매핑하는 모델
+   - 리포지토리(JpaRepository) : DB에 저장/조회/락 쿼리를 날리는 통로
+   -> 둘이 같은 게 아니라 역할이 다름!
+
+2. 왜 도메인(domain)과 JPA 엔티티(*JpaEntity)를 나눌까?
+   - domain 모델(CouponEvent 등) : 순수 자바 + 비즈니스 규칙(수량 차감, 상태 변경, 재시도 규칙)
+   - *JpaEntity(adapter/out/persistence) : @Entity, @Table, @Column 등 DB/JPA 기술 전용 모델
+   - 둘 사이를 toDomain() / fromDomain()으로 변환해서 안쪽 도메인이 DB 기술에 안 끌려가게 함.
+
+3. 정석 기준 개수
+   - 테이블/도메인 모델이 3개(Event, Issue, Task)이므로 JPA 엔티티도 3개를 두는 것이 정석.
+   - (단, 처음 감을 잡을 때는 1개부터 먼저 작성해 보고 흐름을 익힌 뒤 나머지로 확장해도 됨)
+
+CouponEventJpaEntity (coupon_events 매핑)
+CouponIssueJpaEntity (coupon_issues 매핑)
+SettlementTaskJpaEntity (settlement_tasks 매핑)
