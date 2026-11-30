@@ -1,3 +1,36 @@
 spring:
   application:
     name: coupon-settlement-lab
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/coupon_settlement_lab?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # 필요에 따라 validate 또는 update로 조정
+#      ddl-auto: validate
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.jyituaeb.couponsettlementlab: DEBUG
