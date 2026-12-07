@@ -1,0 +1,41 @@
+### 1. 쿠폰 정상 발급 (PESSIMISTIC_LOCK — Redis 없이 동작)
+POST http://localhost:8080/api/coupons/issue
+Content-Type: application/json
+
+{
+  "couponEventId": 1,
+  "userId": 90001,
+  "idempotencyKey": "test-idem-90001",
+  "strategy": "PESSIMISTIC_LOCK"
+}
+
+### 2. 동일 idempotencyKey 재요청 (멱등성 방어 검증)
+POST http://localhost:8080/api/coupons/issue
+Content-Type: application/json
+
+{
+  "couponEventId": 1,
+  "userId": 90001,
+  "idempotencyKey": "test-idem-90001",
+  "strategy": "PESSIMISTIC_LOCK"
+}
+
+### 3. 다른 idempotencyKey + 동일 userId 요청 (중복 사용자 방어 검증)
+POST http://localhost:8080/api/coupons/issue
+Content-Type: application/json
+
+{
+  "couponEventId": 1,
+  "userId": 90001,
+  "idempotencyKey": "test-idem-90001-dup-user",
+  "strategy": "PESSIMISTIC_LOCK"
+}
+
+### 4. 관리자 이벤트 및 정산 현황 요약 조회
+GET http://localhost:8080/api/admin/events/1/summary
+
+### 5. 재시도 도래 정산 작업 일괄 실행
+POST http://localhost:8080/api/admin/settlement-tasks/retry-due
+
+### 6. 특정 정산 작업 단건 수동 재시도 (필요 시 taskId 지정)
+POST http://localhost:8080/api/admin/settlement-tasks/5/retry

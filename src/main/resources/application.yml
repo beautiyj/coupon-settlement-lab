@@ -2,16 +2,23 @@ spring:
   application:
     name: coupon-settlement-lab
 
+  profiles:
+    group:
+      default:
+        - secret
+
+  docker:
+    compose:
+      enabled: false
+
   datasource:
-    url: jdbc:mysql://localhost:3306/coupon_settlement_lab?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:1234}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/couponsettlementlabdb?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:user}
+    password: ${DB_PASSWORD:1111}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
-      # 필요에 따라 validate 또는 update로 조정
-#      ddl-auto: validate
       ddl-auto: update
     open-in-view: false
     properties:

@@ -15,12 +15,11 @@ UNIQUE 제약을 두고 (coupon_event_id, user_id) 유니크 제약도 함께 �
 상태 인덱스 등을 둬서 외부 연동 실패 시 재시도와 DEAD_LETTER 처리 흐름을 다룰 수 있도록 처리
 */
 
-
-CREATE DATABASE IF NOT EXISTS coupon_lab
+CREATE DATABASE IF NOT EXISTS couponsettlementlabdb
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE coupon_lab;
+USE couponsettlementlabdb;
 
 CREATE TABLE IF NOT EXISTS coupon_events (
     id BIGINT NOT NULL AUTO_INCREMENT,
