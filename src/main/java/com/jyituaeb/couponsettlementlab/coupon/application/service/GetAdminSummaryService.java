@@ -46,6 +46,8 @@ public class GetAdminSummaryService implements GetAdminSummaryUseCase {
                 .eventStatus(event.getStatus())
                 .totalQuantity(event.getTotalQuantity())
                 .remainingQuantity(event.getRemainingQuantity())
+                .startsAt(event.getStartsAt())
+                .endsAt(event.getEndsAt())
                 .issuedCount(issuedCount)
                 .pendingTaskCount(pendingCount + processingCount)
                 .completedTaskCount(completedCount)

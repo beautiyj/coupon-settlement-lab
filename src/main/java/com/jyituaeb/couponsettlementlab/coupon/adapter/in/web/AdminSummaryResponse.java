@@ -2,6 +2,7 @@ package com.jyituaeb.couponsettlementlab.coupon.adapter.in.web;
 
 import com.jyituaeb.couponsettlementlab.coupon.application.dto.AdminSummaryResult;
 import com.jyituaeb.couponsettlementlab.coupon.domain.EventStatus;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 /**
@@ -15,6 +16,8 @@ public record AdminSummaryResponse(
         EventStatus eventStatus,
         int totalQuantity,
         int remainingQuantity,
+        LocalDateTime startsAt,
+        LocalDateTime endsAt,
         long issuedCount,
         long pendingTaskCount,
         long completedTaskCount,
@@ -28,6 +31,8 @@ public record AdminSummaryResponse(
                 .eventStatus(result.eventStatus())
                 .totalQuantity(result.totalQuantity())
                 .remainingQuantity(result.remainingQuantity())
+                .startsAt(result.startsAt())
+                .endsAt(result.endsAt())
                 .issuedCount(result.issuedCount())
                 .pendingTaskCount(result.pendingTaskCount())
                 .completedTaskCount(result.completedTaskCount())

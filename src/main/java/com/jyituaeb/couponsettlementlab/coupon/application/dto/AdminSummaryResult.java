@@ -1,6 +1,7 @@
 package com.jyituaeb.couponsettlementlab.coupon.application.dto;
 
 import com.jyituaeb.couponsettlementlab.coupon.domain.EventStatus;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 /*
@@ -18,6 +19,8 @@ public record AdminSummaryResult(
         EventStatus eventStatus,        // 현재 이벤트 상태 (OPEN, SOLD_OUT, CLOSED 등)
         int totalQuantity,              // 전체 발행 한도 수량
         int remainingQuantity,          // 현재 남은 잔여 수량
+        LocalDateTime startsAt,         // 이벤트 시작 시각
+        LocalDateTime endsAt,           // 이벤트 종료 시각
         long issuedCount,               // 정상 발급 완료(ISSUED) 건수
         long pendingTaskCount,          // 후속 작업 대기/진행 중(PENDING, PROCESSING) 건수
         long completedTaskCount,        // 후속 작업 완료(COMPLETED) 건수

@@ -1,5 +1,6 @@
 package com.jyituaeb.couponsettlementlab.coupon.adapter.out.persistence;
 
+import com.jyituaeb.couponsettlementlab.coupon.application.dto.SettlementTaskView;
 import com.jyituaeb.couponsettlementlab.coupon.application.port.out.SettlementTaskPort;
 import com.jyituaeb.couponsettlementlab.coupon.domain.SettlementTask;
 import com.jyituaeb.couponsettlementlab.coupon.domain.TaskStatus;
@@ -45,5 +46,16 @@ public class SettlementTaskPersistenceAdapter implements SettlementTaskPort {
     @Override
     public long countByCouponEventIdAndStatus(Long couponEventId, TaskStatus status) {
         return jpaSettlementTaskRepository.countByCouponEventIdAndStatus(couponEventId, status);
+    }
+
+    @Override
+    public List<SettlementTaskView> findByCouponEventId(Long couponEventId) {
+        return jpaSettlementTaskRepository.findByCouponEventId(couponEventId)
+                .stream()
+                .map(row -> new SettlementTaskView(
+                        ((SettlementTaskJpaEntity) row[0]).toDomain(),
+                        (Long) row[1]
+                ))
+                .toList();
     }
 }

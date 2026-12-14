@@ -2,8 +2,10 @@ package com.jyituaeb.couponsettlementlab.coupon.adapter.in.web;
 
 import com.jyituaeb.couponsettlementlab.coupon.application.dto.AdminSummaryResult;
 import com.jyituaeb.couponsettlementlab.coupon.application.port.in.GetAdminSummaryUseCase;
+import com.jyituaeb.couponsettlementlab.coupon.application.port.in.GetSettlementTasksUseCase;
 import com.jyituaeb.couponsettlementlab.coupon.application.port.in.RetrySettlementUseCase;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +26,22 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminCouponController {
 
     private final GetAdminSummaryUseCase getAdminSummaryUseCase;
+    private final GetSettlementTasksUseCase getSettlementTasksUseCase;
     private final RetrySettlementUseCase retrySettlementUseCase;
 
     @GetMapping("/events/{couponEventId}/summary")
     public ResponseEntity<AdminSummaryResponse> getSummary(@PathVariable Long couponEventId) {
         AdminSummaryResult summary = getAdminSummaryUseCase.getSummary(couponEventId);
         return ResponseEntity.ok(AdminSummaryResponse.from(summary));
+    }
+
+    @GetMapping("/events/{couponEventId}/settlement-tasks")
+    public ResponseEntity<List<SettlementTaskResponse>> getTasks(@PathVariable Long couponEventId) {
+        List<SettlementTaskResponse> tasks = getSettlementTasksUseCase.getTasks(couponEventId)
+                .stream()
+                .map(SettlementTaskResponse::from)
+                .toList();
+        return ResponseEntity.ok(tasks);
     }
 
     @PostMapping("/settlement-tasks/{taskId}/retry")

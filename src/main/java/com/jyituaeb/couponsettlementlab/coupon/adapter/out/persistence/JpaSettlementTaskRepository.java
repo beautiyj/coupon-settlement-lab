@@ -36,5 +36,15 @@ public interface JpaSettlementTaskRepository extends JpaRepository<SettlementTas
             @Param("couponEventId") Long couponEventId,
             @Param("status") TaskStatus status
     );
+
+    @Query("""
+            SELECT t, i.userId FROM SettlementTaskJpaEntity t
+            JOIN CouponIssueJpaEntity i ON t.couponIssueId = i.id
+            WHERE i.couponEventId = :couponEventId
+            ORDER BY t.updatedAt DESC, t.id DESC
+            """)
+    List<Object[]> findByCouponEventId(
+            @Param("couponEventId") Long couponEventId
+    );
 }
 

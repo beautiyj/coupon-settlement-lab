@@ -1,5 +1,6 @@
 package com.jyituaeb.couponsettlementlab.coupon.application.port.out;
 
+import com.jyituaeb.couponsettlementlab.coupon.application.dto.SettlementTaskView;
 import com.jyituaeb.couponsettlementlab.coupon.domain.SettlementTask;
 import com.jyituaeb.couponsettlementlab.coupon.domain.TaskStatus;
 import java.time.LocalDateTime;
@@ -28,4 +29,6 @@ public interface SettlementTaskPort {
     List<SettlementTask> findDueTasks(List<TaskStatus> statuses, LocalDateTime now, int limit);
 
     long countByCouponEventIdAndStatus(Long couponEventId, TaskStatus status);
+
+    List<SettlementTaskView> findByCouponEventId(Long couponEventId);
 }
